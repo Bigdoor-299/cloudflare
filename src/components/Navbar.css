@@ -1,0 +1,100 @@
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 28px 0; transition: all 0.4s ease; }
+.navbar.scrolled {
+  background: rgba(244, 243, 239, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.navbar-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 80px; display: flex; justify-content: center; align-items: center; }
+.nav-links { display: flex; gap: 48px; align-items: center; }
+.nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); letter-spacing: 0.05em; position: relative; padding: 4px 0; transition: color 0.3s; text-decoration: none; }
+.nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s ease; }
+.nav-link:hover, .nav-link.active { color: var(--text-primary); }
+.nav-link.active::after { width: 100%; }
+
+/* ===== Dropdown ===== */
+.nav-dropdown-wrapper {
+  position: relative;
+}
+
+/* Invisible bridge keeps hover area connected */
+.nav-dropdown-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100px;
+  pointer-events: auto;
+  z-index: 0;
+}
+
+/* Invisible bridge keeps hover alive between text and dropdown */
+.nav-dropdown-anchor {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 101;
+  pointer-events: auto;
+}
+
+.nav-dropdown {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  min-width: 140px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+/* Dotted timeline line */
+.nav-dropdown::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 17px;
+  width: 1px;
+  background: var(--border-light);
+}
+
+.nav-dropdown-item {
+  display: block;
+  position: relative;
+  padding: 10px 16px;
+  margin: 0 -8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* Dot marker */
+.nav-dropdown-item::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown-item:hover {
+  color: var(--text-primary);
+  background: rgba(184, 147, 110, 0.1);
+}
+
+.nav-dropdown-item:hover::before {
+  transform: translateY(-50%) scale(1.4);
+}

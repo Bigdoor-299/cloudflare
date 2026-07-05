@@ -1,0 +1,37 @@
+.eyeball-pair {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.eyeball-eye {
+  position: relative;
+  width: clamp(130px, 23vw, 265px);
+  height: clamp(130px, 23vw, 265px);
+  border-radius: 50%;
+  background: #FFFDF7;
+  overflow: hidden;
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.eyeball-pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 37%;
+  height: 37%;
+  border-radius: 50%;
+  background: #111111;
+  will-change: transform;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.eyeball-eye.dilate .eyeball-pupil {
+  width: 45%;
+  height: 45%;
+}

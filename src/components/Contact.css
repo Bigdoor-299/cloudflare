@@ -1,0 +1,365 @@
+/* ===== Contact — reference layout, site theme colors ===== */
+.contact {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--bg-primary);
+  overflow: hidden;
+  padding-top: 120px;
+}
+
+/* Top divider line */
+.contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--border));
+}
+
+/* ===== Decorative Dots ===== */
+.contact-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.38;
+  animation: dotFloat 6s ease-in-out infinite;
+}
+
+.contact-dot.dot-0 {
+  background: var(--accent);
+  width: 8px; height: 8px;
+  animation-duration: 7s;
+}
+.contact-dot.dot-1 {
+  background: var(--text-tertiary);
+  width: 5px; height: 5px;
+  animation-duration: 5s;
+  animation-delay: -2s;
+}
+.contact-dot.dot-2 {
+  background: var(--border-light);
+  width: 6px; height: 6px;
+  animation-duration: 6.5s;
+  animation-delay: -4s;
+}
+
+/* Randomize per dot via nth-child */
+.contact-dot:nth-child(odd)  { animation-direction: normal; }
+.contact-dot:nth-child(even) { animation-direction: reverse; }
+.contact-dot:nth-child(3n)   { animation-duration: 5.5s; }
+.contact-dot:nth-child(5n+1) { animation-delay: -1s; }
+.contact-dot:nth-child(7n+2) { animation-delay: -3s; }
+
+@keyframes dotFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(12px, -20px) scale(1.15); }
+  50%      { transform: translate(-10px, -36px) scale(0.85); }
+  75%      { transform: translate(-16px, -12px) scale(1.08); }
+}
+
+/* Scatter positions */
+.contact-dot:nth-child(1)  { top: 8%; left: 12%; }
+.contact-dot:nth-child(2)  { top: 5%; left: 28%; }
+.contact-dot:nth-child(3)  { top: 12%; left: 45%; }
+.contact-dot:nth-child(4)  { top: 6%; left: 68%; }
+.contact-dot:nth-child(5)  { top: 10%; left: 82%; }
+.contact-dot:nth-child(6)  { top: 15%; left: 7%; }
+.contact-dot:nth-child(7)  { top: 3%; left: 55%; }
+.contact-dot:nth-child(8)  { top: 18%; left: 92%; }
+.contact-dot:nth-child(9)  { top: 22%; left: 18%; }
+.contact-dot:nth-child(10) { top: 20%; left: 75%; }
+.contact-dot:nth-child(11) { top: 28%; left: 5%; }
+.contact-dot:nth-child(12) { top: 25%; left: 85%; }
+.contact-dot:nth-child(13) { top: 32%; left: 35%; }
+.contact-dot:nth-child(14) { top: 30%; left: 60%; }
+.contact-dot:nth-child(15) { top: 8%; left: 38%; }
+.contact-dot:nth-child(16) { top: 14%; left: 52%; }
+.contact-dot:nth-child(17) { top: 5%; left: 90%; }
+.contact-dot:nth-child(18) { top: 85%; left: 10%; }
+.contact-dot:nth-child(19) { top: 90%; left: 25%; }
+.contact-dot:nth-child(20) { top: 82%; left: 42%; }
+.contact-dot:nth-child(21) { top: 88%; left: 65%; }
+.contact-dot:nth-child(22) { top: 92%; left: 80%; }
+.contact-dot:nth-child(23) { top: 78%; left: 15%; }
+.contact-dot:nth-child(24) { top: 95%; left: 55%; }
+.contact-dot:nth-child(25) { top: 75%; left: 88%; }
+.contact-dot:nth-child(26) { top: 80%; left: 32%; }
+.contact-dot:nth-child(27) { top: 86%; left: 72%; }
+.contact-dot:nth-child(28) { top: 70%; left: 48%; }
+.contact-dot:nth-child(29) { top: 92%; left: 5%; }
+.contact-dot:nth-child(30) { top: 72%; left: 92%; }
+.contact-dot:nth-child(31) { top: 16%; left: 22%; }
+.contact-dot:nth-child(32) { top: 24%; left: 70%; }
+.contact-dot:nth-child(33) { top: 35%; left: 50%; }
+.contact-dot:nth-child(34) { top: 40%; left: 15%; }
+.contact-dot:nth-child(35) { top: 45%; left: 80%; }
+.contact-dot:nth-child(36) { top: 50%; left: 90%; }
+
+/* ===== Content ===== */
+.contact-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 0 40px;
+}
+
+/* ===== Main Title ===== */
+.contact-main-title {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  transform: rotate(-0.3deg);
+}
+
+/* ===== Subtitle ===== */
+.contact-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.08em;
+  margin-bottom: 48px;
+}
+
+.contact-arrow {
+  flex-shrink: 0;
+  color: var(--accent);
+  animation: arrowBounce 2s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+/* ===== Email link ===== */
+.contact-email-link {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 38px;
+  padding-bottom: 38px;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.3s;
+}
+
+.contact-email-link:hover {
+  color: var(--accent);
+}
+
+/* ===== Location ===== */
+.contact-location {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  margin-bottom: 36px;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Social Icons (restored) ===== */
+.contact-social {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.contact-social-link {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.contact-social-link:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+/* ===== Email hover popup ===== */
+.contact-social-wrap {
+  position: relative;
+}
+
+.contact-email-popup {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 24px;
+  white-space: nowrap;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  animation: popupFadeIn 0.2s ease;
+}
+
+/* Invisible bridge — keeps hover alive between icon & popup */
+.contact-email-popup::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 16px;
+  background: transparent;
+}
+
+.contact-email-popup::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: var(--bg-surface);
+}
+
+.contact-email-popup-text {
+  font-size: 1rem;
+  color: var(--text-primary);
+  user-select: text;
+  cursor: text;
+}
+
+.contact-email-popup-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-tertiary);
+  transition: all 0.2s ease;
+  margin-left: 4px;
+}
+
+.contact-email-popup-copy:hover {
+  background: var(--bg-secondary);
+  color: var(--accent);
+}
+
+/* ===== WeChat hover popup ===== */
+.contact-wechat-popup {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  animation: popupFadeIn 0.2s ease;
+}
+
+/* Invisible bridge */
+.contact-wechat-popup::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 16px;
+  background: transparent;
+}
+
+.contact-wechat-popup::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: var(--bg-surface);
+}
+
+/* QR frame — 155x155, holds 150x150 image */
+.contact-wechat-qr-frame {
+  width: 155px;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.contact-wechat-qr {
+  display: block;
+  width: 150px;
+  height: 150px;
+  border-radius: 5px;
+}
+
+.contact-wechat-account-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-wechat-account {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  user-select: text;
+  cursor: text;
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ===== Footer ===== */
+.footer {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+  z-index: 1;
+}

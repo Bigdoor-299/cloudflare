@@ -1,0 +1,254 @@
+/* ===== Hero — high-end opening animation ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* Subtle animated bg */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(184,147,110,0.06) 0%, transparent 60%);
+  animation: heroBgPulse 4s ease-in-out infinite;
+}
+
+@keyframes heroBgPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); z-index: 1; }
+.hero-fallback { display: none; }
+
+/* ===== Card ===== */
+.hero-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 595px;
+  margin: 0 auto 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1);
+  border: 20px solid #ffffff;
+}
+
+/* Floating subtle motion after landing */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.hero-card {
+  animation: cardFloat 5s ease-in-out infinite;
+  animation-delay: 2.5s; /* start after opening animation */
+}
+
+/* Top: accent area with eyes */
+.hero-card-eyes {
+  background: rgb(184, 147, 110);
+  height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Bottom: white text */
+.hero-card-body {
+  background: #ffffff;
+  padding: 18px;
+}
+
+.hero-card-title {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--text-primary);
+  text-align: left;
+  letter-spacing: -0.02em;
+}
+
+.hero-card-sub {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-align: left;
+  margin-top: 4px;
+}
+
+.hero-card-footer {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  text-align: left;
+  margin-top: 36px;
+  letter-spacing: 0.06em;
+}
+
+/* ===== CTA ===== */
+.hero-cta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 40px;
+  border: 2px solid var(--accent);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  transition: all 0.35s ease;
+  margin-top: 16px;
+  margin-bottom: 40px;
+}
+
+.hero-cta:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ===== Scroll ===== */
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 32px;
+  background: #ccc;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #333;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: translateY(-100%); }
+  50%      { transform: translateY(100%); }
+}
+
+/* ===== Floating Dots ===== */
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.32;
+  animation: heroDotFloat 6s ease-in-out infinite;
+}
+
+.hero-dot-0 {
+  background: var(--accent);
+  width: 8px; height: 8px;
+  animation-duration: 7s;
+}
+.hero-dot-1 {
+  background: var(--text-tertiary);
+  width: 5px; height: 5px;
+  animation-duration: 5s;
+  animation-delay: -2s;
+}
+.hero-dot-2 {
+  background: var(--border-light);
+  width: 6px; height: 6px;
+  animation-duration: 6.5s;
+  animation-delay: -4s;
+}
+
+.hero-dot:nth-child(odd)  { animation-direction: normal; }
+.hero-dot:nth-child(even) { animation-direction: reverse; }
+.hero-dot:nth-child(3n)   { animation-duration: 5.5s; }
+.hero-dot:nth-child(5n+1) { animation-delay: -1s; }
+.hero-dot:nth-child(7n+2) { animation-delay: -3s; }
+
+@keyframes heroDotFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(12px, -20px) scale(1.15); }
+  50%      { transform: translate(-10px, -36px) scale(0.85); }
+  75%      { transform: translate(-16px, -12px) scale(1.08); }
+}
+
+/* Scatter positions */
+.hero-dot:nth-child(1)  { top: 8%; left: 12%; }
+.hero-dot:nth-child(2)  { top: 5%; left: 28%; }
+.hero-dot:nth-child(3)  { top: 12%; left: 45%; }
+.hero-dot:nth-child(4)  { top: 6%; left: 68%; }
+.hero-dot:nth-child(5)  { top: 10%; left: 82%; }
+.hero-dot:nth-child(6)  { top: 15%; left: 7%; }
+.hero-dot:nth-child(7)  { top: 3%; left: 55%; }
+.hero-dot:nth-child(8)  { top: 18%; left: 92%; }
+.hero-dot:nth-child(9)  { top: 22%; left: 18%; }
+.hero-dot:nth-child(10) { top: 20%; left: 75%; }
+.hero-dot:nth-child(11) { top: 28%; left: 5%; }
+.hero-dot:nth-child(12) { top: 25%; left: 85%; }
+.hero-dot:nth-child(13) { top: 32%; left: 35%; }
+.hero-dot:nth-child(14) { top: 30%; left: 60%; }
+.hero-dot:nth-child(15) { top: 8%; left: 38%; }
+.hero-dot:nth-child(16) { top: 14%; left: 52%; }
+.hero-dot:nth-child(17) { top: 5%; left: 90%; }
+.hero-dot:nth-child(18) { top: 85%; left: 10%; }
+.hero-dot:nth-child(19) { top: 90%; left: 25%; }
+.hero-dot:nth-child(20) { top: 82%; left: 42%; }
+.hero-dot:nth-child(21) { top: 88%; left: 65%; }
+.hero-dot:nth-child(22) { top: 92%; left: 80%; }
+.hero-dot:nth-child(23) { top: 78%; left: 15%; }
+.hero-dot:nth-child(24) { top: 95%; left: 55%; }
+.hero-dot:nth-child(25) { top: 75%; left: 88%; }
+.hero-dot:nth-child(26) { top: 80%; left: 32%; }
+.hero-dot:nth-child(27) { top: 86%; left: 72%; }
+.hero-dot:nth-child(28) { top: 70%; left: 48%; }
+.hero-dot:nth-child(29) { top: 92%; left: 5%; }
+.hero-dot:nth-child(30) { top: 72%; left: 92%; }
+.hero-dot:nth-child(31) { top: 16%; left: 22%; }
+.hero-dot:nth-child(32) { top: 24%; left: 70%; }
+.hero-dot:nth-child(33) { top: 35%; left: 50%; }
+.hero-dot:nth-child(34) { top: 40%; left: 15%; }
+.hero-dot:nth-child(35) { top: 45%; left: 80%; }
+.hero-dot:nth-child(36) { top: 50%; left: 90%; }
+
+/* Dilate helper for eyes */
+.eyeball-pair.dilating .eyeball-pupil {
+  width: 45%;
+  height: 45%;
+  transition: width 0.25s ease, height 0.25s ease;
+}
